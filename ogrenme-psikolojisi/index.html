@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1f3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<title>Tepe kayması deneyi: üç örnek tasarım</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171f'/%3E%3Cpath d='M5 25C11 25 11 7 15 7s5 18 12 18' fill='none' stroke='%23ffe135' stroke-width='3.4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --zemin: #f1f3f7; --kagit: #ffffff; --murekkep: #14171f; --kursun: #555c6b; --cizgi: #cfd5e0; --iz: #e4e8ef; --mavi: #1f45c9; --fosfor: #ffe135; --alt: 0px;
+  --baslik: "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+  --metin: "Sitka Text", "Sitka", Cambria, "Noto Serif", Georgia, serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) { :root { --zemin: #12151c; --kagit: #1b202c; --murekkep: #e9ecf3; --kursun: #a3abbb; --cizgi: #3a4253; --iz: #2b3140; --mavi: #93acff } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--zemin); color: var(--murekkep); font: 400 17px/1.62 var(--metin); font-variant-numeric: lining-nums; -webkit-text-size-adjust: 100% }
+:focus-visible { outline: 3px solid var(--mavi); outline-offset: 2px }
+a { color: var(--mavi); text-underline-offset: .16em }
+.ust { position: sticky; top: 0; z-index: 3; display: flex; background: var(--zemin); border-bottom: 2px solid var(--murekkep); font-family: var(--baslik); padding: 0 8px }
+.ust a { color: var(--murekkep); text-decoration: none; padding: 14px 8px 11px; font-size: 16px; line-height: 1.2; flex: 1 1 auto; text-align: center; white-space: nowrap; border-bottom: 4px solid transparent } .ust a[aria-current] { font-weight: 700; border-color: var(--murekkep) }
+main { max-width: 820px; margin: 0 auto; padding: 30px 16px 70px }
+h1, h2, h3 { font-family: var(--baslik); margin: 0; text-wrap: balance }
+h1 { font-size: clamp(38px, 10.5vw, 68px); line-height: 1.03; letter-spacing: -.01em }
+.giris { font-size: 18.5px; margin: 16px 0 0; max-width: 60ch }
+.kart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; margin-top: 30px; text-decoration: none; color: inherit; border-top: 5px solid var(--murekkep); padding-top: 12px }
+.kart .no, .dbas .no { background: var(--murekkep); color: var(--zemin); font: 700 46px/1 var(--baslik); padding: 12px 6px 5px; min-width: 58px; text-align: center; align-self: start }
+.kart h2 { font-size: 26px; line-height: 1.12 } .kart p { margin: 4px 0 0; line-height: 1.45 } .kart p b { font: 600 16px var(--baslik) }
+.dbas { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; align-items: end; border-bottom: 5px solid var(--murekkep) } .dbas .no { font-size: 64px; min-width: 74px; padding-top: 16px } .dbas h2 { font-size: clamp(25px, 6.6vw, 40px); line-height: 1.08; padding-bottom: 10px }
+.ek { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0 6px } .ek a { font: 600 16px/1.15 var(--baslik); padding: 13px 16px 11px; border: 2px solid var(--murekkep); background: var(--kagit); color: var(--murekkep); text-decoration: none }
+h3 { font-size: 23px; line-height: 1.2; font-weight: 600; margin: 34px 0 10px } p { margin: 0 0 .85em } ul, ol { margin: 0 0 .9em; padding-left: 1.2em } li { margin-bottom: .45em }
+.kay { overflow-x: auto; margin: 0 0 16px; -webkit-overflow-scrolling: touch }
+table { border-collapse: collapse; width: 100%; background: var(--kagit); font: 400 16px/1.35 var(--baslik) } th, td { border: 1px solid var(--cizgi); padding: 8px 10px; text-align: left; vertical-align: top } th { background: var(--iz); font-weight: 600 }
+.tb { font: 400 16px/1.35 var(--baslik); margin: 18px 0 7px }
+figure { margin: 18px 0 } figure img { display: block; width: 100%; min-width: 600px; height: auto; background: #fff } figcaption { font: 400 15.5px/1.4 var(--baslik); color: var(--kursun); margin-top: 8px } .tb b, figcaption b { font-weight: 700; color: var(--murekkep) }
+.kyn { padding-left: 1.6em; text-indent: -1.6em; font-size: 16px; overflow-wrap: anywhere }
+@media (hover: hover) { .kart:hover h2 { color: var(--mavi) } .ek a:hover { background: var(--fosfor); color: #14171f } .ust a:hover { border-color: var(--cizgi) } .ust a[aria-current]:hover { border-color: var(--murekkep) } }
+@media (max-width: 520px) { table { font-size: 15px } th, td { padding: 7px 7px } }
+@media (min-width: 821px) { .ust { padding: 0 max(8px, calc(50vw - 418px)) } .ust a { flex: none; padding-left: 14px; padding-right: 14px } main { padding-top: 48px } }
+</style>
+</head>
+<body>
+<nav class="ust" aria-label="Örnekler"><a href="../">Dersler</a><a href="#ozet">Özet</a><a href="#1">1</a><a href="#2">2</a><a href="#3">3</a></nav>
+<main>
+<section data-s="ozet">
+  <h1>Tepe kayması deneyi</h1>
+  <p class="giris">Güvercin, pekiştirilen ışıktan çok hiç görmediği bir ışığa tepki verebilir mi? 40 güvercinle üç ayrı tasarım.</p>
+  <a class="kart" href="#1"><span class="no">1</span><span><h2>İki grup</h2><p>20 deney, 20 kontrol. Ayırt etme eğitimi tepeyi kaydırır mı?</p><p><b>Beklenen:</b> tepe 550&nbsp;nm’den 540&nbsp;nm’ye kayar.</p></span></a>
+  <a class="kart" href="#2"><span class="no">2</span><span><h2>Dört grup</h2><p>3 deney, 1 kontrol, her birinde 10. Pekiştirilmeyen ışık yaklaştıkça kayma büyür mü?</p><p><b>Beklenen:</b> yakında 10&nbsp;nm, ortada 5&nbsp;nm, uzakta kayma yok.</p></span></a>
+  <a class="kart" href="#3"><span class="no">3</span><span><h2>Ön test, son test</h2><p>2 deney grubu, her birinde 20. Kaymanın yönünü pekiştirilmeyen ışık mı belirler?</p><p><b>Beklenen:</b> bir grupta 540, ötekinde 560&nbsp;nm.</p></span></a>
+</section>
+<article data-s="1">
+<div class="dbas"><span class="no">1</span><h2>Ayırt Etme Eğitimi Tepe Kaymasına Neden Olur mu?</h2></div>
+<div class="ek"><a href="deney-1-iki-grup.pdf">PDF, 3 sayfa</a><a href="deney-1-iki-grup.docx">Word dosyası</a></div>
+<p>Bu deneyde iki güvercin grubunu karşılaştırıyorum. Bir grup yalnızca tek bir ışıkla eğitiliyor. Öteki grup birbirine yakın iki ışığı ayırt etmeyi öğreniyor. Eğitimden sonra iki gruba da farklı dalga boylarında ışıklar gösteriyor ve en çok hangisine tepki verdiklerine bakıyorum.</p>
+<h3>1. Araştırmanın hipotezi</h3>
+<p>Ayırt etme eğitimi alan güvercinler testte en çok tepkiyi, eğitimde pekiştirilen 550 nm’lik ışığa değil, 540 nm civarındaki ışığa verir. Yani tepe, pekiştirilmeyen ışıktan (560 nm) uzaklaşan yöne kayar. Yalnızca 550 nm ile eğitilen güvercinlerde tepe 550 nm’de kalır.</p>
+<p>Sıfır hipotezi: İki grubun en çok tepki verdiği dalga boyu aynıdır.</p>
+<h3>2. Gruplar</h3>
+<p>Bir deney grubu ve bir kontrol grubu olmak üzere iki grup oluştururum. 40 güvercini seçkisiz olarak, her grupta 20 güvercin olacak biçimde dağıtırım.</p>
+<p class="tb"><b>Tablo 1.</b> Gruplar ve eğitimde kullanılan ışıklar</p>
+<div class="kay"><table>
+<tr><th>Grup</th><th>Güvercin</th><th>S+ (pekiştirilen)</th><th>S− (pekiştirilmeyen)</th></tr>
+<tr><td>Deney grubu (ayırt etme eğitimi)</td><td>20</td><td>550 nm</td><td>560 nm</td></tr>
+<tr><td>Kontrol grubu (tek uyaran eğitimi)</td><td>20</td><td>550 nm</td><td>Yok</td></tr>
+</table></div>
+<p>Kontrol grubu gereklidir. Yalnızca deney grubunu test etseydim ve tepe 540 nm’de çıksaydı, bunun ayırt etme eğitiminden mi, yoksa güvercinlerin bu rengi zaten daha çok gagalamasından mı kaynaklandığını bilemezdim.</p>
+<h3>3. Bağımsız ve bağımlı değişkenler</h3>
+<ul>
+<li><b>Bağımsız değişken:</b> Eğitim türü (ayırt etme eğitimi ya da tek uyaran eğitimi). Gruplar arası değişkendir.</li>
+<li><b>İkinci bağımsız değişken:</b> Testteki ışığın dalga boyu. Her güvercin bütün ışıkları gördüğü için denek içi değişkendir.</li>
+<li><b>Bağımlı değişken:</b> Güvercinin her ışıkta anahtarı gagalama sayısı. En çok gagalanan dalga boyuna tepe noktası diyorum.</li>
+</ul>
+<h3>4. Eğitim aşaması</h3>
+<p>Önce bütün güvercinlere, 550 nm ile aydınlatılan anahtarı gagalamayı şekillendirme yoluyla öğretirim. Sonra 10 gün süren asıl eğitim başlar.</p>
+<ul>
+<li><b>Deney grubu:</b> 550 nm (S+) ve 560 nm (S−) ışıkları karışık sırayla, her seferinde 60 saniye yanar. Her ışık günde 15 kez sunulur. 550 nm yanarken gagalama yemle pekiştirilir, 560 nm yanarken pekiştirilmez.</li>
+<li><b>Kontrol grubu:</b> 550 nm aynı sayıda ve aynı sürede yanar, aynı biçimde pekiştirilir. Deney grubunun 560 nm gördüğü sürelerde bu grubun anahtarı karanlık kalır.</li>
+</ul>
+<p>Yani iki grupta da pekiştirilen tek uyaran 550 nm’dir. Pekiştirmeyi değişken aralıklı tarifeyle (ortalama 1 dakika) veririm. Bu tarife düzenli tepki oluşturur ve tepkinin testte hemen sönmesini önler.</p>
+<p>Eğitimin sonunda deney grubunun 560 nm’ye verdiği tepki, 550 nm’ye verdiğinin %10’undan az olmalıdır. Bu ölçüte ulaşılmazsa iki grubun da eğitimini aynı süre uzatırım.</p>
+<h3>5. Test aşaması</h3>
+<p>Eğitim bittikten bir gün sonra iki gruba da aynı testi uygularım. Testte dokuz ışık vardır: 510, 520, 530, 540, 550, 560, 570, 580 ve 590 nm. Her ışık 30 saniye yanar, ardından anahtar 10 saniye karanlık kalır. Dokuz ışığı 10 tur gösteririm ve her turda sırayı yeniden karıştırırım. Test 60 dakika sürer.</p>
+<p>Test boyunca hiçbir tepkiyi pekiştirmem. Pekiştirseydim güvercinler test sırasında öğrenmeye devam ederdi ve sonuç yalnızca eğitimin etkisini göstermezdi.</p>
+<p>Her güvercinin tepe noktasını bulur, iki grubun ortalamasını bağımsız örneklem t-testiyle karşılaştırırım. Veriler normal dağılmazsa Mann-Whitney U testini kullanırım.</p>
+<h3>6. Beklenen genelleme gradyantı</h3>
+<p>Hipotezim desteklenirse Şekil 1’deki gibi bir sonuç beklerim. Kontrol grubunda gradyant 550 nm’de tepe yapar ve iki yana benzer biçimde iner. Deney grubunda tepe 540 nm’ye kayar, S− tarafında tepki birden düşer. Deney grubu 540 nm’yi eğitimde hiç görmemiştir, yine de ona 550 nm’den daha çok tepki vermesini beklerim.</p>
+<p>Bu beklenti Spence’in (1937) kuramına dayanır. Kurama göre S+ çevresinde tepkiyi artıran (uyarıcı), S− çevresinde tepkiyi azaltan (ketleyici) bir gradyant oluşur. Hayvanın tepkisi bu ikisinin farkıdır. 550 nm, S−’ye yakın olduğu için ketlemeden çok etkilenir. 540 nm daha az etkilenir ve öne geçer. Hanson (1959) da aynı ışıklarla (S+ 550 nm, S− 560 nm) eğittiği güvercinlerde tepenin 540 nm civarına kaydığını bulmuştur.</p>
+<figure><div class="kay"><img src="grafik-1.png" loading="lazy" alt="Çizgi grafik. Kontrol grubunun tepki eğrisi 550 nm’de tepe yapıyor ve iki yana eşit iniyor. Deney grubunun tepesi 540 nm’ye kaymış, 560 nm ve sonrasında tepki sıfıra yakın."></div><figcaption><b>Şekil 1.</b> İki grupta beklenen genelleme gradyantları. Değerler gerçek ölçüm değildir, beklenen örüntüyü göstermek için seçilmiştir.</figcaption></figure>
+<h3>7. Kontrol altında tutulacak değişkenler</h3>
+<div class="kay"><table>
+<tr><th>Değişken</th><th>Nasıl kontrol ederim?</th></tr>
+<tr><td>Işığın parlaklığı</td><td>Bütün ışıkları eşit parlaklıkta sunarım. Yoksa güvercin renge değil parlaklığa tepki verebilir.</td></tr>
+<tr><td>Açlık düzeyi</td><td>Bütün güvercinleri serbest beslenme ağırlığının %80’inde tutarım.</td></tr>
+<tr><td>Pekiştirme</td><td>İki grup da 550 nm’yi eşit sürede görür ve aynı tarifeyle pekiştirilir.</td></tr>
+<tr><td>Eğitim süresi</td><td>İki grup da eşit sayıda gün ve her gün eşit süre eğitim alır.</td></tr>
+<tr><td>Ortam</td><td>Deney kutusu, ses, oda ışığı ve günün saati aynı kalır.</td></tr>
+<tr><td>Test sırası</td><td>Işıkları her turda karıştırırım. Böylece yorulma ve sönme tek bir ışığı etkilemez.</td></tr>
+<tr><td>Güvercinlerin geçmişi</td><td>Daha önce deneye girmemiş, yaşları yakın güvercinler seçerim.</td></tr>
+<tr><td>Deneyci etkisi</td><td>Işıkları bilgisayar sunar, gagalamaları bilgisayar sayar.</td></tr>
+</table></div>
+<h3>Kaynakça</h3>
+<p class="kyn">Hanson, H. M. (1959). Effects of discrimination training on stimulus generalization. <i>Journal of Experimental Psychology, 58</i>(5), 321–334. <a href="https://doi.org/10.1037/h0042606">https://doi.org/10.1037/h0042606</a></p>
+<p class="kyn">Spence, K. W. (1937). The differential response in animals to stimuli varying within a single dimension. <i>Psychological Review, 44</i>(5), 430–444. <a href="https://doi.org/10.1037/h0062885">https://doi.org/10.1037/h0062885</a></p>
+</article>
+<article data-s="2">
+<div class="dbas"><span class="no">2</span><h2>S+ ile S− Arasındaki Uzaklık Tepe Kaymasını Nasıl Etkiler?</h2></div>
+<div class="ek"><a href="deney-2-dort-grup.pdf">PDF, 3 sayfa</a><a href="deney-2-dort-grup.docx">Word dosyası</a></div>
+<p>Bu çalışmada iki soru ele alınacaktır. Ayırt etme eğitimi tepe kaymasına neden olur mu? Kaymanın büyüklüğü, pekiştirilmeyen uyaranın (S−) pekiştirilen uyarana (S+) ne kadar yakın olduğuna göre değişir mi?</p>
+<h3>1. Araştırmanın hipotezi</h3>
+<ul>
+<li><b>Temel hipotez:</b> Ayırt etme eğitimi, en çok tepki verilen dalga boyunu S+’dan S−’nin tersi yönüne kaydırır. Yalnızca S+ ile eğitilen grupta böyle bir kayma olmaz.</li>
+<li><b>Ek hipotez:</b> S−, S+’ya ne kadar yakınsa kayma o kadar büyüktür. S− uzaklaştıkça kayma küçülür ve sonunda kaybolur.</li>
+</ul>
+<h3>2. Gruplar</h3>
+<p>40 güvercin seçkisiz atamayla, her birinde 10 güvercin olan dört gruba ayrılacaktır. Üç grup ayırt etme eğitimi alacak, dördüncü grup kontrol grubu olacaktır. S+ bütün gruplarda 550 nm’dir.</p>
+<p class="tb"><b>Tablo 1.</b> Gruplar ve eğitimde kullanılan ışıklar</p>
+<div class="kay"><table>
+<tr><th>Grup</th><th>Güvercin</th><th>S+</th><th>S−</th><th>Aradaki fark</th></tr>
+<tr><td>Yakın</td><td>10</td><td>550 nm</td><td>560 nm</td><td>10 nm</td></tr>
+<tr><td>Orta</td><td>10</td><td>550 nm</td><td>570 nm</td><td>20 nm</td></tr>
+<tr><td>Uzak</td><td>10</td><td>550 nm</td><td>590 nm</td><td>40 nm</td></tr>
+<tr><td>Kontrol</td><td>10</td><td>550 nm</td><td>Yok</td><td>Yok</td></tr>
+</table></div>
+<h3>3. Bağımsız ve bağımlı değişkenler</h3>
+<ul>
+<li><b>Bağımsız değişken:</b> Eğitim koşulu. Dört düzeyi vardır: yalnızca S+ ile eğitim ve S−’nin S+’dan 10, 20 ya da 40 nm uzakta olduğu ayırt etme eğitimi. Gruplar arası değişkendir.</li>
+<li><b>İkinci bağımsız değişken:</b> Testte sunulan dalga boyu. Her güvercin bütün dalga boylarını göreceği için denek içi değişkendir.</li>
+<li><b>Bağımlı değişken:</b> Her dalga boyunda dakikadaki gagalama sayısı (tepki hızı). Bundan her güvercinin tepe noktası ve tepenin 550 nm’den kaç nm kaydığı hesaplanacaktır.</li>
+</ul>
+<h3>4. Eğitim aşaması</h3>
+<ol>
+<li><b>Ön eğitim (5 gün):</b> Bütün güvercinlere 550 nm’lik ışık yanarken anahtarı gagalama öğretilecektir. Gagalama, değişken aralıklı tarifeyle (ortalama 1 dakika) yemle pekiştirilecektir.</li>
+<li><b>Ayırt etme eğitimi (15 gün):</b> Deney gruplarında S+ ve S− karışık sırayla, her seferinde 60 saniye sunulacaktır. 550 nm yanarken gagalama aynı tarifeyle pekiştirilecektir. Grubun S−’si olan 560, 570 ya da 590 nm yanarken pekiştirilmeyecektir.</li>
+<li><b>Kontrol grubu (aynı 15 gün):</b> Yalnızca 550 nm sunulacak ve pekiştirilecektir. Diğer grupların S− gördüğü sürelerde anahtar karanlık kalacaktır.</li>
+</ol>
+<p>Hanson (1959), S+ ile S− birbirine yaklaştıkça ayırt etmeyi öğrenmenin uzadığını bulmuştur. Gruplar kendi hızına bırakılırsa Yakın grup daha uzun eğitim alır ve sonuç bundan etkilenebilir. Bu yüzden eğitim süresi bütün gruplarda 15 gün olacaktır. Son gün her deney grubunun S−’ye verdiği tepkinin, S+’ya verdiğinin %10’undan az olması beklenir.</p>
+<h3>5. Test aşaması</h3>
+<p>Test, eğitimden bir gün sonra yapılacaktır. Hiçbir tepki pekiştirilmeyecektir, çünkü pekiştirme sürerse güvercinler test sırasında yeni bir şey öğrenebilir. 500 ile 600 nm arasında 15 ışık sunulacaktır: 500, 510, 520, 530, 535, 540, 545, 550, 555, 560, 565, 570, 580, 590 ve 600 nm. S+ çevresinde aralık 5 nm’ye indirilmiştir, çünkü küçük kaymalar ancak böyle görülebilir.</p>
+<p>Her ışık 30 saniye sunulacak, ışıklar arasında anahtar 10 saniye karanlık kalacaktır. 15 ışık altı tur gösterilecek, sıra her turda yeniden karıştırılacaktır. Test toplam 60 dakika sürecektir. Dört grubun kayma miktarları tek yönlü ANOVA ile, normal dağılım sağlanmazsa Kruskal-Wallis testiyle karşılaştırılacaktır.</p>
+<h3>6. Beklenen genelleme gradyantı</h3>
+<p>Hipotezler desteklenirse Şekil 1’deki gradyantlar beklenir. Kontrol grubunun tepesi 550 nm’de kalır. Yakın grupta tepe 540 nm’ye, Orta grupta 545 nm’ye kayar. Uzak grupta tepe yerinde kalır, yalnızca gradyant kontrol grubuna göre daralır.</p>
+<figure><div class="kay"><img src="grafik-2.png" loading="lazy" alt="Yan yana üç çizgi grafik. S− 560 nm olan Yakın grupta tepe 540 nm, S− 570 nm olan Orta grupta 545 nm, S− 590 nm olan Uzak grupta 550 nm. Kontrol grubunun tepesi hepsinde 550 nm."></div><figcaption><b>Şekil 1.</b> Üç ayırt etme grubunda ve kontrol grubunda beklenen genelleme gradyantları. Değerler gerçek ölçüm değildir, beklenen örüntüyü göstermek için seçilmiştir.</figcaption></figure>
+<p>Bu beklenti Spence’in (1937) kuramına dayanır. Kurama göre S+ tepkiyi artıran uyarıcı bir gradyant, S− tepkiyi azaltan ketleyici bir gradyant oluşturur. S− yakınsa ketleme 550 nm’deki tepkiyi de düşürür ve en yüksek tepki S−’den uzak tarafta kalır. S− uzaksa ketleme 550 nm’ye pek ulaşmaz. Hanson (1959) da 555, 560, 570 ve 590 nm’lik S−’ler kullandığı deneyde, S− yaklaştıkça kaymanın büyüdüğünü bulmuştur.</p>
+<h3>7. Kontrol altında tutulacak değişkenler</h3>
+<ul>
+<li><b>Uyaranlar:</b> Bütün ışıklar eşit parlaklıkta olacaktır. Aksi hâlde güvercinlerin renge mi parlaklığa mı tepki verdiği anlaşılamaz. Işığın boyutu ve anahtarın yeri de sabit kalacaktır.</li>
+<li><b>Güvercinler:</b> Daha önce deneye girmemiş, yaşları yakın güvercinler kullanılacaktır. Açlık tepki hızını etkilediği için hepsi serbest beslenme ağırlığının %80’inde tutulacaktır.</li>
+<li><b>Eğitim:</b> S+ süresi, pekiştirme tarifesi ve gün sayısı dört grupta eşit olacaktır.</li>
+<li><b>Ortam:</b> Ses yalıtımlı, aynı tip deney kutuları ve aynı saatler kullanılacaktır.</li>
+<li><b>Sıra etkisi:</b> Işıkların sırası her turda seçkisiz belirlenecektir.</li>
+<li><b>Deneyci etkisi:</b> Sunum ve kayıt bilgisayarla yapılacaktır.</li>
+</ul>
+<h3>Kaynakça</h3>
+<p class="kyn">Hanson, H. M. (1959). Effects of discrimination training on stimulus generalization. <i>Journal of Experimental Psychology, 58</i>(5), 321–334. <a href="https://doi.org/10.1037/h0042606">https://doi.org/10.1037/h0042606</a></p>
+<p class="kyn">Spence, K. W. (1937). The differential response in animals to stimuli varying within a single dimension. <i>Psychological Review, 44</i>(5), 430–444. <a href="https://doi.org/10.1037/h0062885">https://doi.org/10.1037/h0062885</a></p>
+</article>
+<article data-s="3">
+<div class="dbas"><span class="no">3</span><h2>Tepe, S−’nin Tersi Yönüne mi Kayar?</h2></div>
+<div class="ek"><a href="deney-3-on-test-son-test.pdf">PDF, 3 sayfa</a><a href="deney-3-on-test-son-test.docx">Word dosyası</a></div>
+<p>Tepe kayması ayırt etme eğitiminden kaynaklanıyorsa, pekiştirilmeyen uyaranın (S−) yerini değiştirdiğimde kaymanın yönü de değişmelidir. Deneyi bu fikir üzerine kurdum. Her güvercini ayırt etme eğitiminden önce ve sonra test ederek kendisiyle karşılaştırıyorum.</p>
+<h3>1. Araştırmanın hipotezi</h3>
+<p>Ayırt etme eğitiminden önce güvercinlerin en çok tepki verdiği ışık, pekiştirilen uyarandır (S+, 550 nm). Eğitimden sonra tepe, S−’nin tersi yönüne kayar. S− 560 nm ise tepe 540 nm’ye doğru, S− 540 nm ise tepe 560 nm’ye doğru gider.</p>
+<h3>2. Gruplar</h3>
+<p>İki deney grubu oluştururum. 40 güvercini seçkisiz olarak, her grupta 20 güvercin olacak biçimde dağıtırım.</p>
+<p class="tb"><b>Tablo 1.</b> Gruplar, eğitimde kullanılan ışıklar ve beklenen sonuç</p>
+<div class="kay"><table>
+<tr><th>Grup</th><th>Güvercin</th><th>S+</th><th>S−</th><th>Son testte beklenen tepe</th></tr>
+<tr><td>A grubu</td><td>20</td><td>550 nm</td><td>560 nm</td><td>540 nm</td></tr>
+<tr><td>B grubu</td><td>20</td><td>550 nm</td><td>540 nm</td><td>560 nm</td></tr>
+</table></div>
+<p>Ayrı bir kontrol grubu kurmuyorum, çünkü ön test bu görevi görüyor. Geçen zaman ya da iki kez test edilmek tepeyi değiştirseydi, iki grupta da aynı yöne değiştirirdi. Tepe iki grupta zıt yönlere giderse bunun nedeni S−’nin yeridir.</p>
+<h3>3. Bağımsız ve bağımlı değişkenler</h3>
+<ul>
+<li><b>Bağımsız değişkenler:</b> S−’nin yeri (560 ya da 540 nm) gruplar arası değişkendir. Test zamanı (ön test, son test) ve testteki ışığın dalga boyu denek içi değişkendir.</li>
+<li><b>Bağımlı değişken:</b> Güvercinin her test ışığında anahtarı gagalama sayısı. En çok gagaladığı dalga boyu onun tepe noktasıdır.</li>
+</ul>
+<h3>4. Eğitim aşaması</h3>
+<p>Pekiştirilen tek ışık 550 nm’dir (S+). Ayırt etme eğitiminde A grubu 560 nm’yi, B grubu 540 nm’yi de görür. Bu ışıklar pekiştirilmez (S−). Deney Tablo 2’deki beş aşamadan oluşur.</p>
+<p class="tb"><b>Tablo 2.</b> Deneyin aşamaları</p>
+<div class="kay"><table>
+<tr><th>Aşama</th><th>Süre</th><th>Ne yapılır?</th><th>Pekiştirilen ışık</th></tr>
+<tr><td>1. Tek uyaran eğitimi</td><td>10 gün</td><td>Bütün güvercinler 550 nm yanarken gagalamayı öğrenir.</td><td>550 nm</td></tr>
+<tr><td>2. Ön test</td><td>1 gün</td><td>11 farklı ışık gösterilir.</td><td>Yok</td></tr>
+<tr><td>3. Hatırlatma</td><td>2 gün</td><td>Yine yalnızca 550 nm gösterilir.</td><td>550 nm</td></tr>
+<tr><td>4. Ayırt etme eğitimi</td><td>10 gün</td><td>A grubu 550 ve 560 nm, B grubu 550 ve 540 nm görür.</td><td>550 nm</td></tr>
+<tr><td>5. Son test</td><td>1 gün</td><td>Ön test aynen tekrarlanır.</td><td>Yok</td></tr>
+</table></div>
+<p>Ayırt etme eğitiminde iki ışık karışık sırayla, her seferinde 60 saniye yanar. Her ışık günde 15 kez sunulur. Yemi değişken aralıklı tarifeyle (ortalama 1 dakika) veririm. Son gün S−’ye verilen tepki, S+’ya verilenin %10’undan az olmalıdır. Ön testte pekiştirme olmadığı için gagalama azalır. Hatırlatma aşaması bunu toparlamak içindir.</p>
+<h3>5. Test aşaması</h3>
+<p>Ön test ve son test birbirinin aynısıdır. 500 ile 600 nm arasında, 10 nm arayla 11 ışık gösteririm. Her ışık 30 saniye yanar, ardından anahtar 10 saniye karanlık kalır. 11 ışığı sekiz tur sunarım ve her turda sırayı yeniden karıştırırım. Bir test yaklaşık 59 dakika sürer. Testlerde hiçbir tepkiyi pekiştirmem, çünkü testin güvercinlere yeni bir şey öğretmesini istemem.</p>
+<p>Her güvercin için son testteki tepeden ön testteki tepeyi çıkarırım. Bu fark A grubunda eksi, B grubunda artı çıkmalıdır. İki grubun farklarını bağımsız örneklem t-testiyle, normal dağılım sağlanmazsa Mann-Whitney U testiyle karşılaştırırım.</p>
+<h3>6. Beklenen genelleme gradyantı</h3>
+<p>Hipotezim desteklenirse Şekil 1’deki gibi bir sonuç beklerim. Ön testte iki grubun gradyantı üst üste gelir ve tepe 550 nm’dedir. Son testte A grubunun tepesi 540 nm’ye, B grubununki 560 nm’ye kayar. Fark en açık 540 nm’de görülür: A grubu en çok bu ışığı gagalar, B grubu ise neredeyse hiç gagalamaz. Işık aynıdır, güvercinlerin aldığı eğitim farklıdır.</p>
+<p>Bu beklenti Spence’in (1937) kuramına dayanır. S−, kendi çevresindeki ışıklara verilen tepkiyi de azaltır (ketleme). 550 nm’nin S−’ye bakan tarafı bastırılır ve en yüksek tepki öbür tarafta kalır. Hanson (1959) S−’yi S+’dan uzun dalga boylarında seçmiş ve tepenin kısa dalga boylarına kaydığını bulmuştur. Ben S−’yi bir grupta kısa dalga boyuna koyarak yönün gerçekten S−’ye bağlı olup olmadığına bakıyorum.</p>
+<figure><div class="kay"><img src="grafik-3.png" loading="lazy" alt="Yan yana iki çizgi grafik. Ön testte A ve B gruplarının eğrileri üst üste, tepe 550 nm. Son testte A grubunun tepesi 540 nm’ye, B grubunun tepesi 560 nm’ye kaymış."></div><figcaption><b>Şekil 1.</b> Ön testte ve son testte beklenen genelleme gradyantları. Değerler gerçek ölçüm değildir, beklenen örüntüyü göstermek için seçilmiştir.</figcaption></figure>
+<p>Kaymanın iki grupta eşit büyüklükte olması gerekmez, çünkü güvercinler her 10 nm’lik farkı aynı ölçüde algılamayabilir. Hipotezim için önemli olan yöndür.</p>
+<h3>7. Kontrol altında tutulacak değişkenler</h3>
+<ul>
+<li><b>Başlangıç farkı:</b> Ön testte iki grubun tepesi aynı çıkmalıdır. Böylece grupların baştan farklı olmadığını görürüm.</li>
+<li><b>Ön testin etkisi:</b> Güvercinler ön testte pekiştirilmeyen ışıklar da görür ve bu onlara bir şey öğretebilir. 550 nm’nin iki yanında beşer ışık olduğu için bu etki tepeyi bir yöne itmez.</li>
+<li><b>Parlaklık:</b> Bütün ışıkları eşit parlaklıkta sunarım. Yoksa güvercin renge değil parlaklığa tepki verebilir.</li>
+<li><b>Açlık:</b> Bütün güvercinleri serbest beslenme ağırlığının %80’inde tutarım.</li>
+<li><b>Pekiştirme:</b> 550 nm’nin süresi ve pekiştirme tarifesi iki grupta aynıdır.</li>
+<li><b>Ortam ve zaman:</b> Her güvercin hep aynı deney kutusunda ve günün aynı saatinde çalışır.</li>
+<li><b>Sıra ve deneyci etkisi:</b> Işıkların sırasını bilgisayar karıştırır, gagalamaları bilgisayar sayar.</li>
+</ul>
+<h3>Kaynakça</h3>
+<p class="kyn">Hanson, H. M. (1959). Effects of discrimination training on stimulus generalization. <i>Journal of Experimental Psychology, 58</i>(5), 321–334. <a href="https://doi.org/10.1037/h0042606">https://doi.org/10.1037/h0042606</a></p>
+<p class="kyn">Spence, K. W. (1937). The differential response in animals to stimuli varying within a single dimension. <i>Psychological Review, 44</i>(5), 430–444. <a href="https://doi.org/10.1037/h0062885">https://doi.org/10.1037/h0062885</a></p>
+</article>
+
+</main>
+<script>
+const git = () => { const h = ['1', '2', '3'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'ozet';
+  document.querySelectorAll('[data-s]').forEach(e => { e.hidden = e.dataset.s !== h; });
+  document.querySelectorAll('.ust a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  scrollTo(0, 0); };
+addEventListener('hashchange', git); git();
+</script>
+</body>
+</html>
