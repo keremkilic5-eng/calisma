@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1f3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<title>Final çalışmaları</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171f'/%3E%3Cpath d='M7 8h18v4H7zM7 14h18v4H7zM7 20h11v4H7z' fill='%23ffe135'/%3E%3C/svg%3E">
+<style>
+:root {
+  --zemin: #f1f3f7; --kagit: #ffffff; --murekkep: #14171f; --kursun: #555c6b; --cizgi: #cfd5e0; --mavi: #1f45c9; --fosfor: #ffe135;
+  --baslik: "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+  --metin: "Sitka Text", "Sitka", Cambria, "Noto Serif", Georgia, serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) { :root { --zemin: #12151c; --kagit: #1b202c; --murekkep: #e9ecf3; --kursun: #a3abbb; --cizgi: #3a4253; --mavi: #93acff } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--zemin); color: var(--murekkep); font: 400 17px/1.5 var(--metin); -webkit-text-size-adjust: 100% }
+:focus-visible { outline: 3px solid var(--mavi); outline-offset: 2px }
+main { max-width: 1240px; margin: 0 auto; padding: 34px 16px 48px }
+h1, h2 { font-family: var(--baslik); margin: 0; text-wrap: balance }
+h1 { font-size: clamp(40px, 11vw, 76px); line-height: 1.02; font-weight: 700; letter-spacing: -.01em }
+.dersler { display: grid; gap: 46px 34px; margin-top: 36px }
+.bas { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: end; border-bottom: 5px solid var(--murekkep) }
+.harf { background: var(--murekkep); color: var(--zemin); font: 700 40px/1 var(--baslik); padding: 13px 12px 7px; min-width: 74px; text-align: center }
+h2 { font-size: 27px; line-height: 1.08; font-weight: 600; padding-bottom: 9px }
+a { color: inherit }
+.ana, .satir { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; font-family: var(--baslik); text-decoration: none }
+.ana { position: relative; background: var(--murekkep); color: var(--kagit); padding: 15px 16px 17px; margin-top: 14px }
+.ana b { font-size: 22px; font-weight: 600; line-height: 1.15 } .ana span { grid-column: 1; font-size: 15.5px; line-height: 1.3; opacity: .82 }
+.ana small { grid-column: 2; grid-row: 1 / 3; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.25 }
+.ana i { position: absolute; left: 0; bottom: 0; height: 6px; width: var(--dolu, 0%); background: var(--fosfor) }
+.satir { min-height: 56px; padding: 8px 2px; border-bottom: 1px solid var(--cizgi) }
+.satir b { font-size: 18.5px; font-weight: 600; line-height: 1.2 } .satir > span { font-size: 15.5px; color: var(--kursun) }
+.ek { display: flex; gap: 8px } .ek a { display: grid; place-items: center; min-width: 58px; min-height: 42px; padding: 2px 10px 0; border: 1.5px solid var(--murekkep); background: var(--kagit); color: var(--murekkep); font-size: 15.5px; font-weight: 600; text-decoration: none }
+@media (hover: hover) { .ana:hover { background: var(--mavi) } a.satir:hover b { color: var(--mavi) } .ek a:hover { background: var(--fosfor); color: #14171f } }
+.not { font-size: 15.5px; color: var(--kursun); margin: 34px 0 0 }
+@media (min-width: 980px) { main { padding: 64px 34px 80px } .dersler { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 52px } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Final çalışmaları</h1>
+  <div class="dersler">
+    <section aria-labelledby="va">
+      <div class="bas"><span class="harf" aria-hidden="true">VA</span><h2 id="va">Veri Ambarlama</h2></div>
+      <a class="ana" href="veri-ambarlama/" data-kayit="va-final" data-kutu="56"><b>Çalışma sayfası</b><span>Dersler, alıştırmalar, deneme sınavı</span><small></small><i></i></a>
+      <a class="satir" href="veri-ambarlama/rehber.pdf"><b>Sınav rehberi</b><span>PDF, 10 sayfa</span></a>
+      <a class="satir" href="veri-ambarlama/uzun-rehber.pdf"><b>Uzun rehber</b><span>PDF, 48 sayfa</span></a>
+    </section>
+    <section aria-labelledby="ay">
+      <div class="bas"><span class="harf" aria-hidden="true">AY</span><h2 id="ay">Araştırma Yöntemleri</h2></div>
+      <a class="ana" href="arastirma-yontemleri/" data-kayit="psko-final" data-kutu="43"><b>Çalışma sayfası</b><span>Dersler, SPSS çıktısı okuma, deneme sınavı</span><small></small><i></i></a>
+      <a class="satir" href="arastirma-yontemleri/rehber.pdf"><b>Sınav rehberi</b><span>PDF, 8 sayfa</span></a>
+    </section>
+    <section aria-labelledby="op">
+      <div class="bas"><span class="harf" aria-hidden="true">ÖP</span><h2 id="op">Öğrenme Psikolojisi</h2></div>
+      <a class="ana" href="ogrenme-psikolojisi/"><b>Tepe kayması deneyi</b><span>Üç örnek tasarım, grafikleriyle</span></a>
+      <div class="satir"><b>1. İki grup</b><span class="ek"><a href="ogrenme-psikolojisi/deney-1-iki-grup.pdf" aria-label="1. İki grup, PDF">PDF</a><a href="ogrenme-psikolojisi/deney-1-iki-grup.docx" aria-label="1. İki grup, Word">Word</a></span></div>
+      <div class="satir"><b>2. Dört grup</b><span class="ek"><a href="ogrenme-psikolojisi/deney-2-dort-grup.pdf" aria-label="2. Dört grup, PDF">PDF</a><a href="ogrenme-psikolojisi/deney-2-dort-grup.docx" aria-label="2. Dört grup, Word">Word</a></span></div>
+      <div class="satir"><b>3. Ön test, son test</b><span class="ek"><a href="ogrenme-psikolojisi/deney-3-on-test-son-test.pdf" aria-label="3. Ön test, son test, PDF">PDF</a><a href="ogrenme-psikolojisi/deney-3-on-test-son-test.docx" aria-label="3. Ön test, son test, Word">Word</a></span></div>
+    </section>
+  </div>
+  <p class="not">Çalışma sayfalarındaki ilerleme yalnız bu cihazda tutulur.</p>
+</main>
+<script>
+/* kapatılan kutular: çalışma sayfalarının bu cihazdaki kaydından */
+const yaz = () => document.querySelectorAll('[data-kayit]').forEach(a => {
+  let n = 0; try { n = Object.keys((JSON.parse(localStorage.getItem(a.dataset.kayit)) || {}).raf || {}).length; } catch { /* kayıt yok */ }
+  const t = +a.dataset.kutu; if (!n) return;
+  a.querySelector('small').textContent = `${Math.min(n, t)} / ${t} kutu`; a.style.setProperty('--dolu', Math.min(100, n / t * 100) + '%');
+});
+yaz(); addEventListener('pageshow', yaz);
+</script>
+</body>
+</html>
